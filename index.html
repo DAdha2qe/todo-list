@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <h1>📝 My To-Do List</h1>
+        <p class="subtitle">Add tasks, mark them as done, and delete what you don't need</p>
+
+        <div class="input-row">
+            <input type="text" id="taskInput" placeholder="What needs to be done?" maxlength="100">
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+
+        <div class="footer">
+            <span id="counter">Tasks: 0</span>
+            <button id="clearBtn" class="clear-btn">Clear all</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
