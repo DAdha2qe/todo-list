@@ -1,11 +1,9 @@
-/* Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Page background */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
@@ -17,14 +15,13 @@ body {
     padding: 40px 20px;
 }
 
-/* Main app card */
 .app {
     background-color: #161b22;
     border: 1px solid #30363d;
     border-radius: 16px;
     padding: 30px;
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
@@ -42,11 +39,10 @@ h1 {
     margin-bottom: 25px;
 }
 
-/* Input row */
 .input-row {
     display: flex;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 #taskInput {
@@ -85,6 +81,36 @@ h1 {
     background-color: #2ea043;
 }
 
+/* Filters */
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    justify-content: center;
+}
+
+.filter-btn {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    color: #8b949e;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    border-color: #58a6ff;
+    color: #c9d1d9;
+}
+
+.filter-btn.active {
+    background-color: #1f6feb;
+    border-color: #1f6feb;
+    color: #fff;
+}
+
 /* Task list */
 .task-list {
     list-style: none;
@@ -92,8 +118,9 @@ h1 {
     flex-direction: column;
     gap: 10px;
     margin-bottom: 20px;
-    max-height: 400px;
+    max-height: 380px;
     overflow-y: auto;
+    padding-right: 4px;
 }
 
 .task-item {
@@ -104,7 +131,13 @@ h1 {
     border: 1px solid #30363d;
     border-radius: 8px;
     padding: 12px 16px;
-    transition: border-color 0.2s, opacity 0.2s;
+    transition: border-color 0.2s, opacity 0.2s, transform 0.2s;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .task-item:hover {
@@ -132,6 +165,15 @@ h1 {
     flex: 1;
     font-size: 1rem;
     word-break: break-word;
+    cursor: text;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.task-text.editing {
+    background-color: #161b22;
+    outline: 1px solid #58a6ff;
+    cursor: text;
 }
 
 .task-delete {
@@ -157,7 +199,7 @@ h1 {
     align-items: center;
     padding-top: 15px;
     border-top: 1px solid #30363d;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: #8b949e;
 }
 
@@ -168,7 +210,7 @@ h1 {
     padding: 6px 14px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     transition: all 0.2s;
 }
 
@@ -184,7 +226,6 @@ h1 {
     font-style: italic;
 }
 
-/* Custom scrollbar */
 .task-list::-webkit-scrollbar {
     width: 6px;
 }
