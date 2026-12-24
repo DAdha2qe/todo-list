@@ -9,18 +9,24 @@
 <body>
     <div class="app">
         <h1>📝 My To-Do List</h1>
-        <p class="subtitle">Add tasks, mark them as done, and delete what you don't need</p>
+        <p class="subtitle">Add tasks, edit by double-click, filter and clear</p>
 
         <div class="input-row">
             <input type="text" id="taskInput" placeholder="What needs to be done?" maxlength="100">
             <button id="addBtn">Add</button>
         </div>
 
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
         <ul id="taskList" class="task-list"></ul>
 
         <div class="footer">
-            <span id="counter">Tasks: 0</span>
-            <button id="clearBtn" class="clear-btn">Clear all</button>
+            <span id="counter">Active: 0 | Completed: 0</span>
+            <button id="clearBtn" class="clear-btn">Clear completed</button>
         </div>
     </div>
 
